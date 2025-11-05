@@ -5,7 +5,11 @@ const saveButton = document.getElementById("save")
 const deleteButton = document.getElementById("delete")
 const firstName = document.getElementById("firstName")
 
-let arrayOfNames = []
+const savedName = localStorage.getItem(KEY)
+if (savedName) {
+    firstName.value = savedName
+}
+// let arrayOfNames = []
 
 // funzione per generare una card con il nome
 const generateListOfNames = function () {
@@ -35,10 +39,13 @@ const generateListOfNames = function () {
 //     arrayOfNames.forEach((nome) =>
 //         generateListOfNames(nome))
 // }
+
+
 const form = document.getElementById("form")
 form.addEventListener("submit", (e) => {
     e.preventDefault()
 })
+
 // PULSANTE SALVA
 
 saveButton.addEventListener("click", () => {
@@ -46,7 +53,7 @@ saveButton.addEventListener("click", () => {
     const firstNameContent = firstName.value
 
     if (firstNameContent !== "") {
-        arrayOfNames.push(firstNameContent)
+        // arrayOfNames.push(firstNameContent)
         localStorage.setItem(KEY, firstNameContent)
         generateListOfNames(firstNameContent)
     }
@@ -80,7 +87,7 @@ setInterval(() => {
     seconds += 1
 
     const container = document.getElementById("counter")
-    container.innerHTML = ` <span>${seconds}</span>`
+    container.innerHTML = ` <span class="fs-1">${seconds}</span>`
 
     sessionStorage.setItem(time, seconds)
 
